@@ -1,0 +1,131 @@
+.home-container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #ffffff;
+}
+
+.welcome-section {
+    background: linear-gradient(135deg, #7655D9, #35216F);
+    padding: 70px 40px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+    .welcome-section h1 {
+        font-size: 42px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .welcome-section p {
+        font-size: 18px;
+        color: #e5defa;
+        margin-bottom: 25px;
+    }
+
+.explore-button {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #7655D9;
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+    .explore-button:hover {
+        background-color: #e9e2ff;
+        transform: translateY(-3px);
+    }
+
+    .search-section {
+    background-color: #1e1e2f;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 1px solid #343449;
+}
+
+.search-section h2 {
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.search-section p {
+    color: #b8b8c9;
+    margin-bottom: 20px;
+}
+
+.games-section {
+    margin-top: 40px;
+    padding: 30px;
+}
+
+    .games-section h2 {
+        color: #ffffff;
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .games-section > p {
+        color: #b8b8c9;
+        margin-bottom: 25px;
+    }
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.game-card {
+    background-color: #1e1e2f;
+    border: 1px solid #343449;
+    border-radius: 12px;
+    padding: 18px;
+    transition: transform 0.3s ease;
+}
+
+    .game-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .game-card img {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .game-card h3 {
+        color: #ffffff;
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .game-card p {
+        color: #b8b8c9;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .game-card a,
+    .explore-link {
+        display: inline-block;
+        color: #9b7aff;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+        .game-card a:hover,
+        .explore-link:hover {
+            color: #ffffff;
+        }

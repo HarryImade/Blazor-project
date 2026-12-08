@@ -1,5 +1,8 @@
 ﻿@page "/"
 
+@using Gamehub.Models
+@inject Gamehub.Services.GameService GameService
+
 <PageTitle>GameHub - Home</PageTitle>
 
 <div class="home-container">
@@ -8,33 +11,71 @@
         <h1>Welcome to GameHub</h1>
 
         <p>
-            Discover games, explore deals and find your next favourite game.
+            Discover free-to-play games, explore new releases
+            and find your next favourite game.
         </p>
-    </section>
 
+        <a href="/games" class="explore-button">
+            Explore Games
+        </a>
+    </section>
+   
+    <section class="games-section">
+
+        <h2>Discover Games</h2>
+
+        <p>Check out some games you might enjoy.</p>
+
+        @if (isLoading)
+        {
+            <p>Loading games...</p>
+        }
+        else if (games.Count == 0)
+        {
+            <p>No games available.</p>
+        }
+        else
+        {
+            <div class="games-grid">
+
+                @foreach (var game in games.Take(3))
+                {
+                    <div class="game-card">
+
+                        <img src="@game.Thumbnail" alt="@game.Title" />
+
+                        <h3>@game.Title</h3>
+
+                        <p>@game.ShortDescription</p>
+
+                        <p>Genre: @game.Genre</p>
+
+                        <a href="@($"/game/{game.Id}")">
+                            View Details
+                        </a>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+        <a href="/games" class="explore-link">
+            View All Games →
+        </a>
+
+    </section>
 </div>
 
-<section class="search-section">
+@code {
+    private List<Game> games = new List<Game>();
 
-    <h2>Find Your Next Game</h2>
+    private bool isLoading = true;
 
-    <input type="text"
-           placeholder="Search for a game..." />
+    protected override async Task OnInitializedAsync()
+    {
+        games = await GameService.GetGamesAsync();
 
-</section>
-
-<section class="games-section">
-
-    <h2>Popular Games</h2>
-
-    <p>Popular games here.</p>
-
-</section>
-
-<section class="deals-section">
-
-    <h2>Latest Gaming Deals</h2>
-
-    <p>Gaming deals here.</p>
-
-</section>
+        isLoading = false;
+    }
+}

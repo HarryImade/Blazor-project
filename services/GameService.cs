@@ -18,5 +18,11 @@ namespace Gamehub.Services
 
             return games ?? new List<Game>();
         }
+        public async Task<Game?> GetGameByIdAsync(int id)
+        {
+            var game = await _http.GetFromJsonAsync<Game>($"game?id={id}");
+
+            return game;
+        }
     }
 }

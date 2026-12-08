@@ -1,0 +1,63 @@
+﻿@page "/game/{Id:int}"
+
+@using Gamehub.Models
+@inject Gamehub.Services.GameService GameService
+
+<h3>gamedetails</h3>
+
+<PageTitle>GameHub - Game Details</PageTitle>
+
+<div class="game-details-page">
+
+    @if (isLoading)
+    {
+        <p>Loading game details...</p>
+    }
+    else if (game == null)
+    {
+        <p>Game not found.</p>
+    }
+    else
+    {
+        <div class="game-details">
+
+            <img src="@game.Thumbnail" alt="@game.Title" />
+
+            <h1>@game.Title</h1>
+
+            <p>@game.Description</p>
+
+            <p><strong>Genre:</strong> @game.Genre</p>
+
+            <p><strong>Platform:</strong> @game.Platform</p>
+
+            <p><strong>Developer:</strong> @game.Developer</p>
+
+            <p><strong>Publisher:</strong> @game.Publisher</p>
+
+            <p><strong>Release Date:</strong> @game.ReleaseDate</p>
+
+            <a href="@game.GameUrl" target="_blank">
+                Play Game
+            </a>
+
+        </div>
+    }
+
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Game? game;
+
+    private bool isLoading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        game = await GameService.GetGameByIdAsync(Id);
+
+        isLoading = false;
+    }
+}
