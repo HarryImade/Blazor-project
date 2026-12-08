@@ -1,0 +1,30 @@
+
+name: GameHub Build and Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build GameHub
+        run: dotnet build
+
+      - name: Restore test dependencies
+        run: dotnet restore "gamehub tests/GameHub.Tests.csproj"
+
+      - name: Build test project
+        run: dotnet build "gamehub tests/GameHub.Tests.csproj" --no-restore
