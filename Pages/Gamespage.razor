@@ -42,16 +42,18 @@
         <option value="oldest">Oldest Releases</option>
     </select>
 
-    @if (isLoading)
-    {
-        <p>Loading games...</p>
-    }
-    else if (games.Count == 0)
-    {
-        <p>No games found.</p>
-    }
-    else
-    {
+@if (isLoading)
+{
+    <p>Loading games...</p>
+}
+else if (!string.IsNullOrEmpty(errorMessage))
+{
+    <p class="error-message">@errorMessage</p>
+}
+else if (games.Count == 0)
+{
+    <p>No games available.</p>
+}
         <div class="games-grid">
 
             @foreach (var game in GetFilteredGames())
@@ -97,11 +99,17 @@
 
     private string selectedSort = "";
 
+    private string errorMessage = "";
+
     protected override async Task OnInitializedAsync()
     {
         games = await GameService.GetGamesAsync();
-
         isLoading = false;
+
+        if (games.Count == 0)
+        {
+            errorMessage = "Unable to load games. Please try again later.";
+        }
     }
 
     private IEnumerable<Game> GetFilteredGames()

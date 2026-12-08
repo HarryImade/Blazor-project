@@ -30,6 +30,10 @@
         {
             <p>Loading games...</p>
         }
+        else if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <p class="error-message">@errorMessage</p>
+        }
         else if (games.Count == 0)
         {
             <p>No games available.</p>
@@ -72,10 +76,16 @@
 
     private bool isLoading = true;
 
+    private string errorMessage = "";
+
     protected override async Task OnInitializedAsync()
     {
         games = await GameService.GetGamesAsync();
-
         isLoading = false;
+
+        if (games.Count == 0)
+        {
+            errorMessage = "Unable to load games. Please try again later.";
+        }
     }
 }

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../gamehub tests/Gamehub.Tests.csproj" Id="4708704c-f833-4e1f-bc3a-8b46684593f5" />
   <Project Path="Gamehub.csproj" />
 </Solution>

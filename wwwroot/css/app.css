@@ -7,7 +7,7 @@ h1:focus {
 }
 
 a, .btn-link {
-    color: #0071c1;
+    color: #a78bfa;
 }
 
 .btn-primary {
@@ -174,3 +174,13 @@ code {
         .game-card a:hover {
             background-color: #6040c0;
         }
+
+html, body {
+    background-color: #12121f;
+    color: white;
+    margin: 0;
+}
+
+.page {
+    background-color: #1E1E2F;
+}
