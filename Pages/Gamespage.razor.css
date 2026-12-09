@@ -3,3 +3,68 @@
     font-weight: bold;
     margin-top: 20px;
 }
+
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 30px;
+    align-items: center;
+}
+
+.game-search,
+.genre-filter,
+.platform-filter,
+.sort-filter {
+    background-color: #1e1e32;
+    color: white;
+    border: 1px solid #363650;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.game-search {
+    flex: 2;
+    min-width: 220px;
+}
+
+.genre-filter,
+.platform-filter,
+.sort-filter {
+    flex: 1;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.game-search::placeholder {
+    color: #9999ad;
+}
+
+.game-search:focus,
+.genre-filter:focus,
+.platform-filter:focus,
+.sort-filter:focus {
+    border-color: #7655D9;
+    box-shadow: 0 0 0 3px rgba(118, 85, 217, 0.2);
+}
+
+.genre-filter option,
+.platform-filter option,
+.sort-filter option {
+    background-color: #1e1e32;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .game-search,
+    .genre-filter,
+    .platform-filter,
+    .sort-filter {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}

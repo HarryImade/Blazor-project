@@ -10,37 +10,43 @@
     <h1>Browse Games</h1>
     <p>Discover and explore your favourite games.</p>
 
-    <input type="text"
-           @bind="searchTerm"
-           @bind:event="oninput"
-           placeholder="Search for a game..."
-           class="game-search" />
 
-    <select @bind="selectedGenre" class="genre-filter">
-        <option value="">All Genres</option>
-        <option value="Shooter">Shooter</option>
-        <option value="MMORPG">MMORPG</option>
-        <option value="Strategy">Strategy</option>
-        <option value="Racing">Racing</option>
-        <option value="Fighting">Fighting</option>
-        <option value="Sports">Sports</option>
-        <option value="Battle Royale">Battle Royale</option>
-        <option value="MOBA">MOBA</option>
-    </select>
+    <div class="game-controls">
 
-    <select @bind="selectedPlatform" class="platform-filter">
-        <option value="">All Platforms</option>
-        <option value="PC (Windows)">PC (Windows)</option>
-        <option value="Web Browser">Web Browser</option>
-    </select>
+        <input type="text"
+               @bind="searchTerm"
+               @bind:event="oninput"
+               placeholder="🔍 Search for a game..."
+               class="game-search" />
 
-    <select @bind="selectedSort" class="sort-filter">
-        <option value="">Default Sorting</option>
-        <option value="az">Name (A-Z)</option>
-        <option value="za">Name (Z-A)</option>
-        <option value="newest">Newest Releases</option>
-        <option value="oldest">Oldest Releases</option>
-    </select>
+        <select @bind="selectedGenre" class="genre-filter">
+            <option value="">All Genres</option>
+            <option value="Shooter">Shooter</option>
+            <option value="MMORPG">MMORPG</option>
+            <option value="Strategy">Strategy</option>
+            <option value="Racing">Racing</option>
+            <option value="Fighting">Fighting</option>
+            <option value="Sports">Sports</option>
+            <option value="Battle Royale">Battle Royale</option>
+            <option value="MOBA">MOBA</option>
+        </select>
+
+        <select @bind="selectedPlatform" class="platform-filter">
+            <option value="">All Platforms</option>
+            <option value="PC (Windows)">PC (Windows)</option>
+            <option value="Web Browser">Web Browser</option>
+        </select>
+
+        <select @bind="selectedSort" class="sort-filter">
+            <option value="">Default Sorting</option>
+            <option value="az">Name (A-Z)</option>
+            <option value="za">Name (Z-A)</option>
+            <option value="newest">Newest Releases</option>
+            <option value="oldest">Oldest Releases</option>
+        </select>
+
+    </div>
+
 
 @if (isLoading)
 {

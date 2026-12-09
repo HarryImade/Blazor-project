@@ -36,5 +36,17 @@ namespace Gamehub.Models
 
         [JsonPropertyName("release_date")]
         public string ReleaseDate { get; set; } = "";
+
+        [JsonPropertyName("screenshots")]
+        public List<GameScreenshot> Screenshots { get; set; } = new();
+
+        public class GameScreenshot
+        {
+            [JsonPropertyName("id")]
+            public int Id { get; set; }
+
+            [JsonPropertyName("image")]
+            public string Image { get; set; } = "";
+        }
     }
 }

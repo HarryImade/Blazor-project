@@ -8,6 +8,9 @@
 <PageTitle>GameHub - Game Details</PageTitle>
 
 <div class="game-details-page">
+    <a href="/games" class="back-button">
+        ← Back to Games
+    </a>
 
     @if (isLoading)
     {
@@ -20,8 +23,19 @@
     else
     {
         <div class="game-details">
-
-            <img src="@game.Thumbnail" alt="@game.Title" />
+            @if (game.Screenshots.Any())
+            {
+                <div class="game-screenshots">
+                    @foreach (var screenshot in game.Screenshots)
+                    {
+                        <img src="@screenshot.Image" alt="@game.Title screenshot" />
+                    }
+                </div>
+            }
+            else
+            {
+                <img src="@game.Thumbnail" alt="@game.Title" />
+            }
 
             <h1>@game.Title</h1>
 
